@@ -495,3 +495,7 @@ body{background-attachment:fixed}
 .birthday-memories:focus-within .memory-track{animation-play-state:paused}
 @media(max-width:760px){.letter .birthday-memories{width:min(86vw,440px);height:clamp(100px,24dvh,220px);margin:0;flex-shrink:0}.memory-card{width:min(58%,23dvh);padding:5px;margin-bottom:clamp(-100px,-11dvh,-57px)}.memory-card:nth-child(4n){width:min(53%,21dvh)}}
 @media(prefers-reduced-motion:reduce){.letter .birthday-memories{overflow-y:auto;mask-image:none}.memory-track{animation:none;will-change:auto}.memory-group[aria-hidden=true]{display:none}}
+/* Radio voiceover interludes: desaturate the scene without intercepting controls. */
+body.radio::after{content:'';position:fixed;inset:0;z-index:999;pointer-events:none;opacity:0;backdrop-filter:grayscale(.88);background:#2828280a;transition:opacity .55s ease}
+body.radio.radio-interlude::after{opacity:1}
+@media(prefers-reduced-motion:reduce){body.radio::after{transition:none}}

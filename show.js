@@ -367,7 +367,7 @@ add.querySelector('input').onchange=e=>{
  if(scenes[current]===radio)radio(false)
 }
 function radio(autoStart=true){
- const people=[['Аня',14,'anya','Спецкор из школьного туалета'],['Маша',17,'masha','Попросили уложиться в 20 секунд'],...extraVoices]
+ const people=[['Аня',14,'anya.mp3','Спецкор из школьного туалета'],['Маша',17,'masha.mp3','Попросили уложиться в 20 секунд'],['Настя',18,'nastya.wav','Специально для тебя ♡'],['Рома',19,'roma.wav','Специально для тебя ♡'],...extraVoices]
  let k=0
  function select(i,auto){
  const old=$('audio');if(old)old.pause()
@@ -376,20 +376,29 @@ function radio(autoStart=true){
  mount('radio',`${sparkle()}<div class="record"><img src="media/${pic}.jpg" alt="${name}"></div>
  <article>${tag('Радио «Для Саши»　 /　'+(k+1)+' из '+people.length)}
  <h2>${name}</h2><p>${title}</p><div class="meter"><div class="eq">${repeat(34,i=>`<i style="animation-delay:-${i*.175}s"></i>`)}</div><b>0:00</b></div>
- <audio controls preload="metadata" src="${file.startsWith('blob:')?file:'media/'+file+'.mp3'}"></audio>
+ <audio controls preload="metadata" src="${file.startsWith('blob:')?file:'media/'+file}"></audio>
  <div class="voices">${people.map(([n,p],i)=>`<button aria-label="${n}" class="${i===k?'selected':''}"><img src="media/${p}.jpg" alt=""></button>`).join('')}</div>
  ${btn(k+1<people.length?'Дальше · '+people[k+1][0]+' →':'К желанию →','listen')}</article>`)
  const a=$('audio');a.muted=muted
- a.onplay=()=>$('.record').classList.add('spin')
+ const updateInterlude=()=>{
+  if(!a.isConnected)return
+  const t=a.currentTime
+  const inInterlude=!a.ended&&(file==='anya.mp3'&&t<6.03||file==='masha.mp3'&&t>=68.09||file==='nastya.wav'&&t>=61.21)
+  document.body.classList.toggle('radio-interlude',inInterlude)
+ }
+ updateInterlude()
+ a.onseeked=updateInterlude
+ a.onplay=()=>{$('.record').classList.add('spin');updateInterlude()}
  a.onpause=()=>{if(a.isConnected)$('.record').classList.remove('spin')}
  a.ontimeupdate=()=>{
  if(!a.isConnected)return
+ updateInterlude()
  let t=Math.floor(a.currentTime)
  $('.meter b').textContent=k===1&&t>=20?'∞':Math.floor(t/60)+':'+String(t%60).padStart(2,'0')
  if(!k)$('article p').textContent=t>=6?'Аня в эфире!':title
  if(k===1)$('article p').textContent=t>=68?'И ещё буквально секундочку…':title
  }
- a.onended=()=>{if(a.isConnected&&k+1<people.length)select(k+1,true)}
+ a.onended=()=>{updateInterlude();if(a.isConnected&&k+1<people.length)select(k+1,true)}
  a.onerror=()=>{if(a.isConnected)$('article p').textContent='Не удалось открыть запись. Можно выбрать другую.'}
  if(auto)a.play().catch(()=>{})
  all('.voices button').forEach((b,i)=>b.onclick=()=>select(i,true))
