@@ -477,3 +477,15 @@ body{background-attachment:fixed}
 @media(max-width:760px){.science #truth .text{margin-inline:auto}}
 
 #air:not([hidden]){display:block;width:174px;height:12px;margin:12px auto -9px;accent-color:#ffdf72}
+
+/* Finale: an endless reel of all 21 supplied photos. */
+.letter .birthday-memories{display:block;width:min(100%,520px);height:min(67dvh,620px);aspect-ratio:auto;overflow:hidden;position:relative;mask-image:linear-gradient(to bottom,transparent,#000 8%,#000 92%,transparent);align-self:center;justify-self:center}
+.memory-track{display:flex;flex-direction:column;will-change:transform;animation:memoryRise 72s linear infinite}
+.memory-group{display:flex;flex-direction:column;align-items:center;gap:14px;padding-bottom:14px;flex-shrink:0}
+.memory-card{display:block;width:88%;padding:7px;background:#fff7e2;border-radius:4px;box-shadow:0 10px 24px #29104870;cursor:zoom-in;flex-shrink:0}
+.memory-card img{display:block;width:100%;height:clamp(125px,25dvh,235px);object-fit:contain;background:#fff7e2}
+@keyframes memoryRise{from{transform:translateY(0)}to{transform:translateY(-50%)}}
+@media (hover:hover){.birthday-memories:hover .memory-track{animation-play-state:paused}}
+.birthday-memories:focus-within .memory-track{animation-play-state:paused}
+@media(max-width:760px){.letter .birthday-memories{width:min(86vw,440px);height:clamp(100px,24dvh,220px);margin:0;flex-shrink:0}.memory-card{width:82%;padding:5px}.memory-card img{height:clamp(95px,19dvh,177px)}}
+@media(prefers-reduced-motion:reduce){.letter .birthday-memories{overflow-y:auto;mask-image:none}.memory-track{animation:none;will-change:auto}.memory-group[aria-hidden=true]{display:none}}

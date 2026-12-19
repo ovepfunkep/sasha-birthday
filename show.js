@@ -514,7 +514,7 @@ function cake(){
 }
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&scenes[current]===cake)stopMic()})
 function letter(){
- mount('letter',`${sparkle(80)}<div class="memories">${photo(5,'',-9)}${photo(7,'',7)}</div>
+ mount('letter',`${sparkle(80)}<div class="memories birthday-memories" aria-label="Наши фотографии"><div class="memory-track">${repeat(2,copy=>`<div class="memory-group"${copy?' aria-hidden="true"':''}>${repeat(21,i=>`<button class="memory-card" data-photo="${i}"${copy?' tabindex="-1"':''} aria-label="Открыть фотографию ${i+1}"><img src="${fileURL(i+'.jpg')}" alt="" decoding="async"></button>`)}</div>`)}</div></div>
  <article><h2>Саш,</h2><p>в июне мы даже не знали, что на второй день чужой свадьбы найдём друзей, которым через несколько месяцев будем делать вот такую открытку.</p>
  <p>Пусть рядом всегда будут люди, которые на твоё «мне бы сейчас не помешала помощь» уже надевают ботинки.</p>
  <p>Пой почаще. Давай чаще собираться за одним столом. И пусть в следующий раз нам для встречи даже не придётся никого женить.</p>
