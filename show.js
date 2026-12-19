@@ -367,7 +367,7 @@ add.querySelector('input').onchange=e=>{
  if(scenes[current]===radio)radio(false)
 }
 function radio(autoStart=true){
- const people=[['Аня',14,'anya.mp3','Спецкор из школьного туалета'],['Маша',17,'masha.mp3','Попросили уложиться в 20 секунд'],['Настя',18,'nastya.wav','Специально для тебя ♡'],['Рома',19,'roma.wav','Специально для тебя ♡'],...extraVoices]
+ const people=[['Аня',14,'anya.mp3','Спецкор из школьного туалета'],['Маша',17,'masha.mp3','Попросили уложиться в 20 секунд'],['Настя',18,'nastya.wav','Специально для тебя ♡'],['Рома',19,'roma.wav','Специально для тебя ♡'],['Денис',15,'denis.mp3','Специально для тебя ♡'],...extraVoices]
  let k=0
  function select(i,auto){
  const old=$('audio');if(old)old.pause()
@@ -383,7 +383,7 @@ function radio(autoStart=true){
  const updateInterlude=()=>{
   if(!a.isConnected)return
   const t=a.currentTime
-  const inInterlude=!a.ended&&(file==='anya.mp3'&&t<6.03||file==='masha.mp3'&&t>=68.09||file==='nastya.wav'&&t>=61.21)
+  const inInterlude=!a.ended&&(file==='anya.mp3'&&t<6.03||file==='masha.mp3'&&t>=68.09||file==='nastya.wav'&&t>=61.21||file==='denis.mp3'&&t>=20.37)
   document.body.classList.toggle('radio-interlude',inInterlude)
  }
  updateInterlude()
