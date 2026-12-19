@@ -4,6 +4,7 @@ const extraVoices=[]
 // The portable build embeds its own media and resolves it only when a chapter opens.
 const fileURL=window.embeddedFile||(name=>'media/'+name)
 function withMedia(html){return html.replace(/media\/([a-z0-9]+\.[a-z0-9]+)/g,(_,name)=>fileURL(name))}
+let radioSpeaking=false
 const stage=$('#stage'), bg=new Audio(), reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
 const chapters=['Котик','Заставка','Саша','Контрольная','Научный факт','Три свадьбы','Кинотеатр','Саша Live','Через весь город','Шарики','Верните 500 ₽','В эфире','Желание','С днём рождения','После титров']
 const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('')
@@ -27,8 +28,12 @@ function music(name){
  if(name!==track){bg.pause();track=name;if(name){bg.src=fileURL(name+".mp3");bg.loop=true;bg.volume=name==='night'?.47:.36}}
  if(track&&!document.hidden&&!$('#zoom video'))bg.play().catch(()=>{})
 }
+function setRadioSpeaking(value){
+ radioSpeaking=value
+ bg.muted=muted||radioSpeaking
+}
 function volume(){
- bg.muted=muted
+ bg.muted=muted||radioSpeaking
  all('video,audio').forEach(el=>el.muted=muted||el.hasAttribute('data-camera'))
  $('#sound').innerHTML=`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9h4l5-5v16l-5-5H3z" fill="currentColor"/>${muted?'<path d="m16 9 6 6m0-6-6 6"/>':'<path d="M16 8q4 4 0 8m3-11q7 7 0 14"/>'}</svg>`
  $('#sound').setAttribute('aria-label',muted?'Включить звук':'Выключить звук')
@@ -87,6 +92,7 @@ function sceneMusic(cls,song){
  }else music(song)
 }
 function mount(cls,content,song=''){
+ if(cls!=='radio')setRadioSpeaking(false)
  document.body.className=cls
  stage.innerHTML=withMedia(`<section class="scene">${content}</section>`)
  stage.scrollTop=0;sceneMusic(cls,song)
@@ -388,8 +394,8 @@ function radio(autoStart=true){
  }
  updateInterlude()
  a.onseeked=updateInterlude
- a.onplay=()=>{$('.record').classList.add('spin');updateInterlude()}
- a.onpause=()=>{if(a.isConnected)$('.record').classList.remove('spin')}
+ a.onplay=()=>{setRadioSpeaking(true);$('.record').classList.add('spin');updateInterlude()}
+ a.onpause=()=>{if(a.isConnected){setRadioSpeaking(false);$('.record').classList.remove('spin')}}
  a.ontimeupdate=()=>{
  if(!a.isConnected)return
  updateInterlude()
@@ -398,8 +404,8 @@ function radio(autoStart=true){
  if(!k)$('article p').textContent=t>=6?'Аня в эфире!':title
  if(k===1)$('article p').textContent=t>=68?'И ещё буквально секундочку…':title
  }
- a.onended=()=>{updateInterlude();if(a.isConnected&&k+1<people.length)select(k+1,true)}
- a.onerror=()=>{if(a.isConnected)$('article p').textContent='Не удалось открыть запись. Можно выбрать другую.'}
+ a.onended=()=>{if(!a.isConnected)return;setRadioSpeaking(false);updateInterlude();if(k+1<people.length)select(k+1,true)}
+ a.onerror=()=>{if(a.isConnected){setRadioSpeaking(false);$('article p').textContent='Не удалось открыть запись. Можно выбрать другую.'}}
  if(auto)a.play().catch(()=>{})
  all('.voices button').forEach((b,i)=>b.onclick=()=>select(i,true))
  $('#listen').onclick=()=>k+1<people.length?select(k+1,true):go(current+1)
