@@ -481,11 +481,17 @@ body{background-attachment:fixed}
 /* Finale: an endless reel of all 21 supplied photos. */
 .letter .birthday-memories{display:block;width:min(100%,520px);height:min(67dvh,620px);aspect-ratio:auto;overflow:hidden;position:relative;mask-image:linear-gradient(to bottom,transparent,#000 8%,#000 92%,transparent);align-self:center;justify-self:center}
 .memory-track{display:flex;flex-direction:column;will-change:transform;animation:memoryRise 72s linear infinite}
-.memory-group{display:flex;flex-direction:column;align-items:center;gap:14px;padding-bottom:14px;flex-shrink:0}
-.memory-card{display:block;width:88%;padding:7px;background:#fff7e2;border-radius:4px;box-shadow:0 10px 24px #29104870;cursor:zoom-in;flex-shrink:0}
-.memory-card img{display:block;width:100%;height:clamp(125px,25dvh,235px);object-fit:contain;background:#fff7e2}
+.memory-group{display:flex;flex-direction:column;align-items:flex-start;gap:0;padding:16px 3% 22px;flex-shrink:0}
+.memory-card{display:block;width:min(60%,31dvh);padding:clamp(5px,.75vw,12px);background:#fffdf1;border-radius:2px;box-shadow:0 10px 24px #29104870;cursor:zoom-in;flex-shrink:0;transform:rotate(-8deg);margin:0 0 -12px 6%;position:relative}
+.memory-card:nth-child(even){align-self:flex-end;margin-left:0;margin-right:8%;transform:rotate(8deg)}
+.memory-card:nth-child(3n){transform:rotate(-4deg);margin-left:13%}
+.memory-card:nth-child(4n){transform:rotate(5deg);margin-right:3%;width:min(54%,28dvh)}
+.memory-card:nth-child(5n){transform:rotate(-11deg);margin-left:1%}
+.memory-card:last-child{margin-bottom:0}
+.memory-card:focus-visible{outline:2px solid #ffdc95;z-index:3}
+.memory-card img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
 @keyframes memoryRise{from{transform:translateY(0)}to{transform:translateY(-50%)}}
 @media (hover:hover){.birthday-memories:hover .memory-track{animation-play-state:paused}}
 .birthday-memories:focus-within .memory-track{animation-play-state:paused}
-@media(max-width:760px){.letter .birthday-memories{width:min(86vw,440px);height:clamp(100px,24dvh,220px);margin:0;flex-shrink:0}.memory-card{width:82%;padding:5px}.memory-card img{height:clamp(95px,19dvh,177px)}}
+@media(max-width:760px){.letter .birthday-memories{width:min(86vw,440px);height:clamp(100px,24dvh,220px);margin:0;flex-shrink:0}.memory-card{width:min(48%,20dvh);padding:5px;margin-bottom:-10px}.memory-card:nth-child(4n){width:min(44%,18dvh)}}
 @media(prefers-reduced-motion:reduce){.letter .birthday-memories{overflow-y:auto;mask-image:none}.memory-track{animation:none;will-change:auto}.memory-group[aria-hidden=true]{display:none}}

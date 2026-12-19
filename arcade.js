@@ -95,7 +95,7 @@ function mosquito(){
  <img class="noteImage" alt="Юбилейные 500 денисов" hidden>
  <p class="verdict" aria-live="polite"></p>
  <div class="arcActions">${btn('Всем на купюру! · камера','snap')}<a id="saveNote" download="500 денисов.jpg" hidden>Скачать купюру</a></div>
- <div class="arcActions"><button id="againBug" class="text">Ещё раунд</button>${btn('К торту →')}</div></div>`,'arcade')
+ <div class="arcActions"><button id="againBug" class="text">Ещё раунд</button>${btn('В эфир →')}</div></div>`,'arcade')
  const video=$('[data-camera]'),field=$('.field'),bug=$('#bug'),label=$('#tipFly'),banner=$('.punch')
  const witness=$('#witness'),note=$('.noteImage'),save=$('#saveNote'),caption=$('.verdict')
  const score=[0,100,300,500],places=[[.27,.45],[.73,.39],[.49,.64]]

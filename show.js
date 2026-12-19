@@ -5,7 +5,7 @@ const extraVoices=[]
 const fileURL=window.embeddedFile||(name=>'media/'+name)
 function withMedia(html){return html.replace(/media\/([a-z0-9]+\.[a-z0-9]+)/g,(_,name)=>fileURL(name))}
 const stage=$('#stage'), bg=new Audio(), reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
-const chapters=['Котик','Заставка','Саша','Контрольная','Научный факт','Три свадьбы','Кинотеатр','Саша Live','Через весь город','В эфире','Шарики','Верните 500 ₽','Желание','С днём рождения','После титров']
+const chapters=['Котик','Заставка','Саша','Контрольная','Научный факт','Три свадьбы','Кинотеатр','Саша Live','Через весь город','Шарики','Верните 500 ₽','В эфире','Желание','С днём рождения','После титров']
 const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('')
 const rand=n=>Math.random()*n
 let current=0, clean=[], muted=false, ctx, track='', frame=0
@@ -75,7 +75,7 @@ function fadeMusic(target){
  }
  fadeId=requestAnimationFrame(tick)
 }
-const finaleLevels={radio:.05,balloons:.20,arcade:.20,cake:.25,letter:.35}
+const finaleLevels={radio:.05,cake:.25,letter:.35}
 function sceneMusic(cls,song){
  if(cls==='kitten end' && track==='lazarev')return
  cancelAnimationFrame(fadeId)
@@ -344,7 +344,7 @@ function road(){
  $('#ride').disabled=true
  const points=Array.from({length:70},(_,i)=>{let p=path.getPointAtLength(path.getTotalLength()*i/69);return{left:p.x/3.6+'%',top:p.y/2.6+'%'}})
  pic.animate(points,{duration:reduced?0:2600,fill:'forwards',easing:'ease-in-out'})
- later(()=>{ding();$('#distance').textContent='Саш, ты из тех, кто правда приедет. Спасибо тебе за это. Сегодня мы сами собрались вокруг тебя.';$('#ride').outerHTML=btn('Послушай →')},reduced?0:2600)
+ later(()=>{ding();$('#distance').textContent='Саш, ты из тех, кто правда приедет. Спасибо тебе за это. Сегодня мы сами собрались вокруг тебя.';$('#ride').outerHTML=btn('К шарикам →')},reduced?0:2600)
  }
 }
 const add=document.createElement('label')
@@ -364,7 +364,7 @@ add.querySelector('input').onchange=e=>{
  }
  add.querySelector('span').textContent='Добавлено до перезагрузки страницы — '+extraVoices.length+(skipped?' · пропущено '+skipped:'')
  e.target.value=''
- if(current===9)radio(false)
+ if(scenes[current]===radio)radio(false)
 }
 function radio(autoStart=true){
  const people=[['Аня',14,'anya','Спецкор из школьного туалета'],['Маша',17,'masha','Попросили уложиться в 20 секунд'],...extraVoices]
@@ -378,7 +378,7 @@ function radio(autoStart=true){
  <h2>${name}</h2><p>${title}</p><div class="meter"><div class="eq">${repeat(34,i=>`<i style="animation-delay:-${i*.175}s"></i>`)}</div><b>0:00</b></div>
  <audio controls preload="metadata" src="${file.startsWith('blob:')?file:'media/'+file+'.mp3'}"></audio>
  <div class="voices">${people.map(([n,p],i)=>`<button aria-label="${n}" class="${i===k?'selected':''}"><img src="media/${p}.jpg" alt=""></button>`).join('')}</div>
- ${btn(k+1<people.length?'Дальше · '+people[k+1][0]+' →':'За шариками →','listen')}</article>`)
+ ${btn(k+1<people.length?'Дальше · '+people[k+1][0]+' →':'К желанию →','listen')}</article>`)
  const a=$('audio');a.muted=muted
  a.onplay=()=>$('.record').classList.add('spin')
  a.onpause=()=>{if(a.isConnected)$('.record').classList.remove('spin')}
@@ -393,7 +393,7 @@ function radio(autoStart=true){
  a.onerror=()=>{if(a.isConnected)$('article p').textContent='Не удалось открыть запись. Можно выбрать другую.'}
  if(auto)a.play().catch(()=>{})
  all('.voices button').forEach((b,i)=>b.onclick=()=>select(i,true))
- $('#listen').onclick=()=>k+1<people.length?select(k+1,true):go(10)
+ $('#listen').onclick=()=>k+1<people.length?select(k+1,true):go(current+1)
  }
  select(0,autoStart)
 }
@@ -534,5 +534,5 @@ function credits(){
  <a class="pill" href="${window.giftURL||fileURL("card.png")}" download="Сашеньке.png">Скачать нормальную открытку</a><button class="text" id="restart">Ещё раз с начала ↻</button>`)
  $('#restart').onclick=()=>go(0)
 }
-const scenes=[start,intro,hero,quiz,science,album,dub,concert,road,radio,balloons,mosquito,cake,letter,credits]
+const scenes=[start,intro,hero,quiz,science,album,dub,concert,road,balloons,mosquito,radio,cake,letter,credits]
 start()
